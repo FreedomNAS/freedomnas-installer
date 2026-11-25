@@ -158,7 +158,9 @@ class InPlaceInstaller:
         FreedomNAS depends on but that are still ~arch to be accepted, or
         emerge refuses the whole set. Those entries are additive files in a
         drop-in directory, named after us, so they add to the admin's
-        configuration instead of replacing it.
+        configuration instead of replacing it. Entries marked
+        `"inplace": "missing"` are written only when the system has none,
+        such as a service configuration its package does not ship.
         """
         variables = {
             "hostname": self.config.hostname,
@@ -177,7 +179,11 @@ class InPlaceInstaller:
         }
 
         for name, spec in sorted(self.ctx.target.profile.get("files", {}).items()):
-            if not spec.get("inplace"):
+            mode = spec.get("inplace")
+            if not mode:
+                continue
+            if mode == "missing" and self.ctx.target_path(spec["path"]).exists():
+                Logger.info(f"Keeping the existing {spec['path']}")
                 continue
             parent = self.ctx.target_path(spec["path"]).parent
             if parent.exists() and not parent.is_dir():
