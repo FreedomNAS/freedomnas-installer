@@ -152,10 +152,14 @@ class CoreInstaller:
             source = assets / script
             if not source.is_file():
                 raise RuntimeError(f"Missing asset: {source}")
-            Logger.command(f"[file] {bin_dir / script}")
+            dest = bin_dir / script
+            if dest.exists() and dest.samefile(source):
+                Logger.info(f"{dest} is already the packaged {source}")
+                continue
+            Logger.command(f"[file] {dest}")
             if not self.ctx.dry_run:
-                shutil.copy2(source, bin_dir / script)
-                (bin_dir / script).chmod(0o755)
+                shutil.copy2(source, dest)
+                dest.chmod(0o755)
 
         self.ctx.write_target_file("webui_cron")
         # Both install modes come through here, which is why the snapshot
