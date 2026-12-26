@@ -1,3 +1,10 @@
+freedomnas-installer (1.0.0-1) unstable; urgency=medium
+
+  * First stable release
+  * In-place installs write inplace: missing files only when absent and keep the WebUI's first-boot links
+
+ -- FreedomNAS Team <dev@freedomnas.io>  Sat, 26 Dec 2026 23:00:00 +0000
+
 freedomnas-installer (0.9.21-1) unstable; urgency=medium
 
   * Links moved to GitHub
